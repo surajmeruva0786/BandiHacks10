@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Prediction Model - Wildlife Conflict Predictor</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <h1>Wildlife Conflict Predictor</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="loss-coverage.html">Report Loss</a></li>
+                <li><a href="footprint-detection.html">Footprint Detection</a></li>
+                <li><a href="predict.html" class="active">AI Prediction</a></li>
+                <li><a href="dashboard.html">Government Dashboard</a></li>
+                <li><a href="community-fund.html">Community Fund</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h2>AI-Based Seasonal Conflict Predictor</h2>
+            <p>Train and simulate machine learning models for wildlife conflict prediction</p>
+        </section>
+
+        <section class="prediction-section">
+            <div class="training-controls">
+                <h3>Model Training</h3>
+                <p>Train the AI model using historical data and recent user reports to predict wildlife conflict hotspots.</p>
+                
+                <div class="training-status">
+                    <div class="data-sources">
+                        <div class="source-card">
+                            <h4>Historical Data</h4>
+                            <p id="historicalCount">Loading...</p>
+                            <small>Past wildlife activity records</small>
+                        </div>
+                        <div class="source-card">
+                            <h4>User Reports</h4>
+                            <p id="userReportsCount">Loading...</p>
+                            <small>Recent loss coverage submissions</small>
+                        </div>
+                        <div class="source-card">
+                            <h4>Model Status</h4>
+                            <p id="modelStatus">Not Trained</p>
+                            <small>Current training state</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="training-actions">
+                    <button id="trainModelBtn" class="btn btn-primary">
+                        <span class="btn-text">Train Model</span>
+                        <span class="btn-loading" style="display: none;">Training...</span>
+                    </button>
+                    <button id="resetModelBtn" class="btn btn-secondary">Reset Predictions</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="map-section">
+            <h3>Updated Prediction Map</h3>
+            <div class="legend">
+                <div class="legend-item">
+                    <span class="legend-color high-risk"></span>
+                    <span>High Risk (70-100)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color medium-risk"></span>
+                    <span>Medium Risk (35-70)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color low-risk"></span>
+                    <span>Low Risk (0-35)</span>
+                </div>
+            </div>
+            <div id="predictionMap"></div>
+        </section>
+
+        <section class="results-section">
+            <h3>Prediction Results</h3>
+            <div class="table-container">
+                <table id="resultsTable">
+                    <thead>
+                        <tr>
+                            <th>Village/Region</th>
+                            <th>Historical Events</th>
+                            <th>User Reports</th>
+                            <th>Risk Score</th>
+                            <th>Risk Level</th>
+                            <th>Primary Animal</th>
+                            <th>Confidence</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsTableBody">
+                        <tr>
+                            <td colspan="7" class="no-data">Click "Train Model" to generate predictions</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="algorithm-info">
+            <h3>Algorithm Information</h3>
+            <div class="algorithm-card">
+                <h4>Risk Calculation Formula</h4>
+                <div class="formula">
+                    <code>riskScore = (pastEvents × 0.6 + userReports × 0.4) % 100</code>
+                </div>
+                <ul class="formula-explanation">
+                    <li><strong>pastEvents:</strong> Number of historical wildlife conflict events in the region</li>
+                    <li><strong>userReports:</strong> Number of recent loss coverage reports from villagers</li>
+                    <li><strong>Weights:</strong> Historical data (60%) + Recent reports (40%)</li>
+                </ul>
+                
+                <h4>Risk Categories</h4>
+                <ul class="risk-categories">
+                    <li><span class="risk-indicator high"></span> <strong>High Risk (70-100):</strong> Immediate intervention required</li>
+                    <li><span class="risk-indicator medium"></span> <strong>Medium Risk (35-70):</strong> Monitor closely, prepare preventive measures</li>
+                    <li><span class="risk-indicator low"></span> <strong>Low Risk (0-35):</strong> Standard monitoring sufficient</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Wildlife Conflict Predictor. All rights reserved.</p>
+    </footer>
+
+    <!-- GOOGLE SHEETS INTEGRATION: Uncomment to enable API integration -->
+    <!-- <script src="api-config.js"></script> -->
+    <script src="predict.js"></script>
+</body>
+</html>
