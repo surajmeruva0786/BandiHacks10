@@ -72,6 +72,22 @@ async function loadRequests() {
         // Load from localStorage
         currentRequests = JSON.parse(localStorage.getItem('lossRequests') || '[]');
         
+        // If localStorage is empty, load sample data from test_data.json
+        if (currentRequests.length === 0) {
+            try {
+                const response = await fetch('test_data.json');
+                if (response.ok) {
+                    const sampleData = await response.json();
+                    currentRequests = sampleData;
+                    // Save to localStorage so data persists
+                    localStorage.setItem('lossRequests', JSON.stringify(currentRequests));
+                    console.log('Loaded sample data from test_data.json');
+                }
+            } catch (loadError) {
+                console.log('Could not load test_data.json, starting with empty data');
+            }
+        }
+        
         displayRequests(currentRequests);
     } catch (error) {
         console.error('Error loading requests:', error);

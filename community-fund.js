@@ -35,7 +35,35 @@ function loadFundData() {
     const storedData = localStorage.getItem('communityFundData');
     if (storedData) {
         fundData = JSON.parse(storedData);
+    } else {
+        // If no data exists, load sample data automatically
+        generateSampleData();
     }
+}
+
+// Generate sample data for initial display
+function generateSampleData() {
+    const sampleContributions = [
+        { id: 'CONT-' + (Date.now() - 86400000 * 5), name: 'Ravi Kumar', village: 'Greenfield', amount: 5000, note: 'Happy to support our community', timestamp: new Date(Date.now() - 86400000 * 5).toISOString(), date: new Date(Date.now() - 86400000 * 5).toLocaleDateString() },
+        { id: 'CONT-' + (Date.now() - 86400000 * 4), name: 'Priya Sharma', village: 'Sunnyvale', amount: 3000, note: 'For the farmers', timestamp: new Date(Date.now() - 86400000 * 4).toISOString(), date: new Date(Date.now() - 86400000 * 4).toLocaleDateString() },
+        { id: 'CONT-' + (Date.now() - 86400000 * 3), name: 'Amit Patel', village: 'Riverside', amount: 7500, note: 'Together we are stronger', timestamp: new Date(Date.now() - 86400000 * 3).toISOString(), date: new Date(Date.now() - 86400000 * 3).toLocaleDateString() },
+        { id: 'CONT-' + (Date.now() - 86400000 * 2), name: 'Sita Devi', village: 'Greenfield', amount: 2000, note: '', timestamp: new Date(Date.now() - 86400000 * 2).toISOString(), date: new Date(Date.now() - 86400000 * 2).toLocaleDateString() },
+        { id: 'CONT-' + (Date.now() - 86400000 * 1), name: 'Rajesh Singh', village: 'Hillview', amount: 4500, note: 'Community first', timestamp: new Date(Date.now() - 86400000 * 1).toISOString(), date: new Date(Date.now() - 86400000 * 1).toLocaleDateString() }
+    ];
+    
+    const sampleClaims = [
+        { id: 'CLM-' + (Date.now() - 86400000 * 2), name: 'Mohan Reddy', village: 'Riverside', damageType: 'wildlife', cropAffected: 'Rice', damageArea: 2.5, reliefAmount: 8000, description: 'Wild boars destroyed 2.5 acres of rice crop during night', status: 'approved', timestamp: new Date(Date.now() - 86400000 * 2).toISOString(), date: new Date(Date.now() - 86400000 * 2).toLocaleDateString(), approvedAt: new Date(Date.now() - 86400000 * 1).toISOString() },
+        { id: 'CLM-' + (Date.now() - 86400000 * 1), name: 'Lakshmi Bai', village: 'Sunnyvale', damageType: 'weather', cropAffected: 'Wheat', damageArea: 1.8, reliefAmount: 5500, description: 'Heavy rainfall damaged wheat crop before harvest', status: 'pending', timestamp: new Date(Date.now() - 86400000 * 1).toISOString(), date: new Date(Date.now() - 86400000 * 1).toLocaleDateString() },
+        { id: 'CLM-' + Date.now(), name: 'Kumar Das', village: 'Hillview', damageType: 'pest', cropAffected: 'Maize', damageArea: 3.2, reliefAmount: 9500, description: 'Locust swarm destroyed entire maize field', status: 'pending', timestamp: new Date().toISOString(), date: new Date().toLocaleDateString() }
+    ];
+    
+    fundData.contributions = sampleContributions;
+    fundData.claims = sampleClaims;
+    fundData.totalContributions = sampleContributions.reduce((sum, c) => sum + c.amount, 0);
+    fundData.totalClaimsApproved = sampleClaims.filter(c => c.status === 'approved').reduce((sum, c) => sum + c.reliefAmount, 0);
+    
+    saveFundData();
+    console.log('Generated sample community fund data');
 }
 
 // BACKEND INTEGRATION: Replace localStorage with API call to save to Google Sheets
