@@ -32,13 +32,12 @@ document.addEventListener('DOMContentLoaded', function() {
                 status: 'pending'
             };
 
-            // GOOGLE SHEETS INTEGRATION: Replace localStorage save with API call
-            // Example: const result = await SheetsAPI.addLossRequest(requestData);
-            
-            // Save to localStorage
-            const existingRequests = JSON.parse(localStorage.getItem('lossRequests') || '[]');
-            existingRequests.push(requestData);
-            localStorage.setItem('lossRequests', JSON.stringify(existingRequests));
+            // Save to both localStorage and Google Sheets
+            // The SheetsAPI.addLossRequest() method handles both automatically:
+            // 1. Saves to localStorage first
+            // 2. Attempts to sync with Google Sheets
+            // 3. Falls back to localStorage if offline
+            const result = await SheetsAPI.addLossRequest(requestData);
             
             // Show success message
             referenceIdSpan.textContent = requestData.id;
@@ -48,7 +47,14 @@ document.addEventListener('DOMContentLoaded', function() {
             // Scroll to success message
             successMessage.scrollIntoView({ behavior: 'smooth' });
             
-            console.log('Request saved to localStorage:', requestData.id);
+            // Log success - data is saved to both localStorage and Google Sheets
+            if (result.offline) {
+                console.log('Request saved to localStorage (offline mode):', requestData.id);
+            } else if (result.success) {
+                console.log('Request saved to localStorage and Google Sheets:', requestData.id);
+            } else {
+                console.log('Request saved to localStorage:', requestData.id);
+            }
             
         } catch (error) {
             console.error('Error submitting request:', error);

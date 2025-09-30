@@ -4,7 +4,7 @@
  */
 
 const API_CONFIG = {
-    BASE_URL: 'https://script.google.com/macros/s/AKfycbwfJlK9WBqIwFQdAi6UEJAbjgEg1_e8GoIj-CuygmzLa2Zuw3UOgBNSNvWEa_k1-_xW/exec', // Replace with your Apps Script Web App URL
+    BASE_URL: 'https://script.google.com/macros/s/AKfycbwI8Fm0bxSVzggIel_KxvW67cri6TrprLxN6yn9jSeeDIKvMl_o6sEkrwHe-BxfWDlj/exec', // Replace with your Apps Script Web App URL
     ENDPOINTS: {
         LOSS_REQUESTS: 'getLossRequests',
         ADD_LOSS_REQUEST: 'addLossRequest',

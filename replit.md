@@ -33,12 +33,14 @@ Preferred communication style: Simple, everyday language.
 - **Cross-Page Synchronization**: SharedStorage utility class handles data access and deduplication across pages
 - **Static Seed Data**: `data.json` provides pre-loaded conflict hotspot data for map visualization
 
-### Prepared Backend Integration (Google Sheets)
+### Active Backend Integration (Google Sheets)
 - **API Abstraction**: `SheetsAPI` class in `api-config.js` wraps all Google Sheets communication
 - **Google Apps Script Backend**: `google-apps-script.js` exposes Sheets as REST API with CORS enabled
-- **Integration Pattern**: Code includes commented-out API calls marked with "GOOGLE SHEETS INTEGRATION" throughout JavaScript files
-- **Sheet Structure**: Two sheets configured - `LossRequests` and `ConflictData`
-- **Activation Path**: Uncomment API calls and include `api-config.js` script tags to enable backend persistence
+- **Active on Loss Coverage Form**: Loss report submissions automatically sync to Google Sheets LossRequests sheet
+- **Offline-First Architecture**: localStorage remains primary storage with automatic sync to Google Sheets when online
+- **Pending Sync Queue**: Items marked with `pendingSync` flag are automatically synchronized when connection is available
+- **Sheet Structure**: Two sheets configured - `LossRequests` (ACTIVE) and `ConflictData` (prepared)
+- **Remaining Integration**: Dashboard, community fund, and predict pages still use localStorage-only (can be activated by uncommenting API calls)
 
 ## Core Feature Modules
 
@@ -51,6 +53,8 @@ Preferred communication style: Simple, everyday language.
 ### 2. Loss Coverage System (`loss-coverage.html` + `loss-coverage.js`)
 - **Farmer Submission Form**: Collects name, village, crop type, loss amount/weight, incident date, and description
 - **Request ID Generation**: Unique identifiers (WCP-XXXXXX format) for tracking submissions
+- **Dual Storage**: Automatically saves to both localStorage AND Google Sheets via SheetsAPI integration
+- **Offline Support**: Falls back to localStorage-only if Google Sheets API is unavailable
 - **Status Tracking**: Pending/Approved/Rejected workflow with timestamp tracking
 - **Form Validation**: Client-side validation for required fields and data types
 - **Success Feedback**: Reference ID display and confirmation message after submission
